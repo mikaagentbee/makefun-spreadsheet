@@ -39,7 +39,7 @@ const rc=n=>n.k==='g'?n:n.k==='c'?{c1:n.c,r1:n.r,c2:n.c,r2:n.r}:null;
 const ci=q=>{const o=[];for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++)o.push(va(c,r));return o};
 const nm=a=>{const o=[];for(const x of a){const q=rc(x);if(q!==null){for(const v of ci(q)){if(e(v))return v;if(typeof v==='number')o.push(v)}}else{const v=tn(ev(x));if(e(v))return v;o.push(v)}}return o};
 const lk=(v,l,t)=>{let g=-1;for(let k=0;k<l.length;k++){const x=l[k];if(x===null||e(x)||rk(x)!==rk(v))continue;const o=cv(x,v);if(t===0){if(o===0)return k}else if(t===1?o<=0:o>=0)g=k;else break}return g};
-const sd=(a,l)=>{if(!na(a,1,2))return V;const t=tt(ev(a[0]));if(e(t))return t;const n=a.length===2?wh(tn(ev(a[1]))):1;return e(n)?n:n<0?V:l?t.slice(0,n):n===0?'':t.slice(-n)};
+const sd=(a,l)=>{if(!na(a,1,2))return V;const t=tt(ev(a[0]));if(e(t))return t;const n=a.length===2?wh(tn(ev(a[1]))):1;return e(n)?n:n<0?V:l?t.slice(0,n):n?t.slice(-n):''};
 const pt=(a,k)=>{if(!na(a,1,1))return V;let n=tn(ev(a[0]));return e(n)?n:(n=f(n))<61||n>2958465?N:cd(n+EP)[k]};
 const g2=(a,n)=>{if(!na(a,n,n+1))return V;const v=ev(a[0]);if(e(v))return v;if(v===null)return A;const q=rc(a[1]);return q===null?V:[v,q]};
 const ex=(a,h)=>{const x=nm(a);return e(x)?x:x.length===0?0:x.reduce((m,v)=>h?v>m?v:m:v<m?v:m)};
@@ -65,7 +65,7 @@ if(o!=='^')return o==='+'?fn(u+v):o==='-'?fn(u-v):o==='*'?fn(u*v):v===0?D:fn(u/v
 if(u===0&&v===0)return N;if(u===0&&v<0)return D;const p=Math.pow(u,v);return p!==p?N:fn(p)}
 function ev(n){const k=n.k;
 if(k==='v')return n.v;if(k==='c')return va(n.c,n.r);if(k==='g')return V;if(k==='w')return M;
-if(k==='u'){const v=ev(n.x);if(n.o==='+')return v;const x=tn(v);return e(x)?x:x===0?0:-x}
+if(k==='u'){const v=ev(n.x);if(n.o==='+')return v;const x=tn(v);return e(x)?x:-x}
 if(k==='p'){const x=tn(ev(n.x));return e(x)?x:x/100}
 if(k==='f'){const g=F[n.n];return g?g(n.a):M}
 return bn2(n.o,n.x,n.y)}
